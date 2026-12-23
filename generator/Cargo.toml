@@ -1,0 +1,11 @@
+# Writes the inputs and the f64 expected values of every app. Run it on your PC with
+# `cargo run --release`. Its own workspace, with no dependencies.
+[workspace]
+
+[package]
+name = "math-benchmarks-generator"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+license = "Apache-2.0"
+publish = false
