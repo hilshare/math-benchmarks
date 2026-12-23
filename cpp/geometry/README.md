@@ -31,3 +31,7 @@ with these changes:
 3. The shared accuracy code: `override CPPFLAGS += -I../../common` in `Makefile`.
 4. `inputs.h`, which [`generator/`](../../generator) writes.
 5. The checks in `main.cc`.
+
+The TAB of all five boards is over the 1 MiB limit of the service, so
+[board.yml](../../.github/workflows/board.yml) builds two with `make tab HILSHARE_BOARDS="…"`: the
+F411, the Pico 2 and the XIAO in one, the nRF52840-DK and the H753 in the other.

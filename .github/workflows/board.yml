@@ -1,9 +1,9 @@
 name: Board
 
-# This workflow builds the ten TABs on hosted runners and runs each one on each board of the
-# HILShare service. The build jobs run the code of the repository with no OIDC token. The board
-# job runs the action on the TABs of the build jobs, and no code of the repository. No job needs
-# a secret.
+# This workflow builds the TABs of the ten apps on hosted runners and runs each one on each board
+# of the HILShare service. The build jobs run the code of the repository with no OIDC token. The
+# board job runs the action on the TABs of the build jobs, and no code of the repository. No job
+# needs a secret.
 
 on:
   push:
@@ -76,10 +76,19 @@ jobs:
       - name: Format, clippy and the TABs
         run: |
           mkdir -p tabs
-          for app in scalar geometry linear-algebra fft fixed-point; do
+          for app in scalar geometry fft fixed-point; do
             (cd "rust/$app" && cargo fmt --check && HILSHARE_BOARD=nucleo-f411re cargo clippy --release -- -D warnings && ./build-tab.sh)
             cp "rust/$app/target/tab/$app-rust.tab" tabs/
           done
+          # faer makes each Arm TBF 256 KB, so one TAB of the five boards is above the 1 MiB limit
+          # of the service. It goes as two TABs.
+          cd rust/linear-algebra
+          cargo fmt --check
+          HILSHARE_BOARD=nucleo-f411re cargo clippy --release -- -D warnings
+          HILSHARE_BOARDS="nucleo-f411re raspberry-pi-pico-2 xiao-esp32c3" ./build-tab.sh
+          mv target/tab/linear-algebra-rust.tab ../../tabs/linear-algebra-rust-1.tab
+          HILSHARE_BOARDS="nrf52840-dk nucleo-h753zi" ./build-tab.sh
+          mv target/tab/linear-algebra-rust.tab ../../tabs/linear-algebra-rust-2.tab
       - name: Upload the TABs
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -125,11 +134,19 @@ jobs:
           cd "cpp/$APP"
           ./fetch-dependencies.sh
           ./build-tab.sh
+          # The geometry TAB of the five boards is above the 1 MiB limit of the service, so it goes
+          # as two TABs.
+          if [ "$APP" = geometry ]; then
+            make tab HILSHARE_BOARDS="nucleo-f411re raspberry-pi-pico-2 xiao-esp32c3"
+            mv build/geometry-cpp.tab build/geometry-cpp-1.tab
+            make tab HILSHARE_BOARDS="nrf52840-dk nucleo-h753zi"
+            mv build/geometry-cpp.tab build/geometry-cpp-2.tab
+          fi
       - name: Upload the TAB
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cpp-tab-${{ matrix.app }}
-          path: cpp/${{ matrix.app }}/build/${{ matrix.app }}-cpp.tab
+          path: cpp/${{ matrix.app }}/build/${{ matrix.app }}-cpp*.tab
           if-no-files-found: error
           retention-days: 7
 
@@ -137,7 +154,7 @@ jobs:
     name: board
     needs: [rust, cpp]
     runs-on: ubuntu-24.04
-    # The ten steps take about 15 minutes on the boards. The rest of the limit holds a queue.
+    # The twelve steps take about 15 minutes on the boards. The rest of the limit holds a queue.
     timeout-minutes: 120
     permissions:
       contents: read
@@ -168,11 +185,17 @@ jobs:
         with:
           app: tabs/geometry-rust.tab
           board: all
-      - name: Rust, linear algebra
+      - name: Rust, linear algebra (part 1)
         if: ${{ !cancelled() }}
         uses: hilshare/action@ed5dc074877d3fcfd77f87edd9bbc737c94b4a44 # v1.10.2
         with:
-          app: tabs/linear-algebra-rust.tab
+          app: tabs/linear-algebra-rust-1.tab
+          board: all
+      - name: Rust, linear algebra (part 2)
+        if: ${{ !cancelled() }}
+        uses: hilshare/action@ed5dc074877d3fcfd77f87edd9bbc737c94b4a44 # v1.10.2
+        with:
+          app: tabs/linear-algebra-rust-2.tab
           board: all
       - name: Rust, FFT
         if: ${{ !cancelled() }}
@@ -192,11 +215,17 @@ jobs:
         with:
           app: tabs/scalar-cpp.tab
           board: all
-      - name: C++, geometry
+      - name: C++, geometry (part 1)
         if: ${{ !cancelled() }}
         uses: hilshare/action@ed5dc074877d3fcfd77f87edd9bbc737c94b4a44 # v1.10.2
         with:
-          app: tabs/geometry-cpp.tab
+          app: tabs/geometry-cpp-1.tab
+          board: all
+      - name: C++, geometry (part 2)
+        if: ${{ !cancelled() }}
+        uses: hilshare/action@ed5dc074877d3fcfd77f87edd9bbc737c94b4a44 # v1.10.2
+        with:
+          app: tabs/geometry-cpp-2.tab
           board: all
       - name: C++, linear algebra
         if: ${{ !cancelled() }}

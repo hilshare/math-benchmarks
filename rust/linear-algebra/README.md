@@ -26,3 +26,7 @@ with these changes:
    `src/main.rs`.
 4. `src/inputs.rs`, which [`generator/`](../../generator) writes.
 5. The checks in `src/main.rs`.
+6. `build-tab.sh` takes its board list from `HILSHARE_BOARDS` if you set it. faer makes each Arm
+   TBF 256 KB, so a TAB of all five boards is over the 1 MiB limit of the service, and
+   [board.yml](../../.github/workflows/board.yml) builds two TABs: the F411, the Pico 2 and the
+   XIAO in one, the nRF52840-DK and the H753 in the other.

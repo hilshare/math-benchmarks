@@ -8,7 +8,9 @@ set -eu
 cd "$(dirname "$0")"
 # `name` in Cargo.toml.
 PACKAGE_NAME=$(sed -n 's/^name = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)
-BOARDS="nucleo-f411re raspberry-pi-pico-2 xiao-esp32c3 nrf52840-dk nucleo-h753zi"
+# HILSHARE_BOARDS in the environment replaces the list: the TAB of all five boards is above the
+# 1 MiB limit of the service, so board.yml makes two TABs.
+BOARDS=${HILSHARE_BOARDS:-"nucleo-f411re raspberry-pi-pico-2 xiao-esp32c3 nrf52840-dk nucleo-h753zi"}
 mkdir -p target/tab
 set --
 for board in $BOARDS; do
