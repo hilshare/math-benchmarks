@@ -48,7 +48,7 @@ body {
 a { color: var(--accent); }
 nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; font-size: 0.9rem; }
 nav strong { margin-right: auto; }
-h1 { margin: 2.5rem 0 1rem; font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.2; font-weight: 700; text-wrap: balance; }
+h1 { margin: 1.75rem 0 0.75rem; font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.2; font-weight: 700; text-wrap: balance; }
 h2 { margin: 3rem 0 0.75rem; font-size: 1.35rem; line-height: 1.3; font-weight: 650; }
 p, ul, ol { margin: 0.75rem 0; }
 ul, ol { padding-left: 1.4rem; }
@@ -113,21 +113,14 @@ details > .scroll { margin-top: 0.5rem; }
 </nav>
 
 <main>
-<h1>How fast, and how accurate, are the math libraries people actually use on microcontrollers?</h1>
+<h1>14 math libraries on five microcontrollers</h1>
 
-<p>I ran 14 of them, Rust and C/C++, on the five dev boards on my desk: a Nucleo-F411RE, a
-Raspberry Pi Pico 2, a XIAO ESP32-C3, an nRF52840-DK and a Nucleo-H753ZI. That's Arm Cortex-M4,
-Cortex-M33 and Cortex-M7, plus the RISC-V core of the XIAO, which has no FPU at all.</p>
+<p>Rust and C/C++, timed and checked for accuracy on a Cortex-M4, M33, M7 and a RISC-V core with
+no FPU. Bars are µs per call, so shorter is faster. Each board has its own scale, so read down a
+column. Bold is the fastest on that board.</p>
 
-<p>Each chart is one task, with all five boards side by side. A bar is the mean time of one call
-in microseconds, so shorter is faster. Every board gets its own scale, because the H753 is tens of
-times faster than the XIAO, so compare bars down a column, not across. The fastest library on each
-board is in bold, and the last column is the largest error.</p>
-
-<p class="muted">Every figure comes from
-<a href="https://github.com/hilshare/math-benchmarks/actions/runs/51464990561">one run on 2026-12-23</a>.
-The code and the build steps are on
-<a href="https://github.com/hilshare/math-benchmarks">GitHub</a>.</p>
+<p class="muted">From <a href="https://github.com/hilshare/math-benchmarks/actions/runs/51464990561">one run on 2026-12-23</a>.
+Code on <a href="https://github.com/hilshare/math-benchmarks">GitHub</a>.</p>
 
 <p class="legend">
   <span><span class="swatch rust"></span>Rust</span>
