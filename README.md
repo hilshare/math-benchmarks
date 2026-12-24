@@ -9,7 +9,7 @@ Pico 2, a XIAO ESP32-C3, an nRF52840-DK and a Nucleo-H753ZI. That's Arm Cortex-M
 Cortex-M7, plus the RISC-V core of the XIAO, which has no FPU at all.
 
 The same figures are on [the results page](https://hilshare.github.io/math-benchmarks/) too, as
-bar charts you can flip board by board.
+bar charts with all five boards side by side.
 
 | Category | What it times | Rust | C and C++ |
 |---|---|---|---|
