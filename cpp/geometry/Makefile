@@ -78,6 +78,8 @@ else
   override CPPFLAGS += -Ithird-party/cmsis-core/CMSIS/Core/Include
 endif
 CMSIS_DSP := third-party/cmsis-dsp/Source
+# The loop unrolling of CMSIS-DSP, the default of its CMake build.
+override CPPFLAGS += -DARM_MATH_LOOPUNROLL
 C_SRCS += $(CMSIS_DSP)/QuaternionMathFunctions/arm_quaternion_product_single_f32.c
 C_SRCS += $(CMSIS_DSP)/QuaternionMathFunctions/arm_quaternion2rotation_f32.c
 C_SRCS += $(CMSIS_DSP)/MatrixFunctions/arm_mat_init_f32.c $(CMSIS_DSP)/MatrixFunctions/arm_mat_mult_f32.c
@@ -88,6 +90,8 @@ override CPPFLAGS += -Ithird-party/eigen -DEIGEN_NO_MALLOC -DEIGEN_MAX_STATIC_AL
 override CPPFLAGS += -Ithird-party/glm
 # cglm, with no alignment requirement on its vectors and matrices.
 override CPPFLAGS += -Ithird-party/cglm/include -DCGLM_ALL_UNALIGNED
+# newlib's math functions, memcpy and memset from source, with the flags of this app.
+include ../../common/newlib.mk
 # newlib-nano leaves `%f` out of printf without this symbol. It costs about 8 KB of flash.
 override WLFLAGS += -Wl,-u,_printf_float
 # The code starts 128 bytes into the TBF for any app name, so a `pc` converts to an ELF address.
@@ -105,6 +109,11 @@ override CPPFLAGS += -fno-math-errno
 # libtock-c turns on _FORTIFY_SOURCE, which sends a small memcpy through the checked
 # __memcpy_chk. Your timed code shouldn't pay for that. The last -D or -U of a macro wins.
 override CPPFLAGS += -U_FORTIFY_SOURCE
+
+# GCC assumes by default that a float operation can trap, so it keeps FPU math in program order
+# and won't speculate it. No board here turns on FPU traps. Unlike -ffast-math, this changes no
+# result.
+override CPPFLAGS += -fno-trapping-math
 
 # Link-time optimization, so the C libraries inline into the checks as Rust's do with fat LTO.
 # Only the objects of this app get it: LTO of the libtock-c crt0 drops _c_start_pic, which only

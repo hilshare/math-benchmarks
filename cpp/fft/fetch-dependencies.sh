@@ -31,3 +31,24 @@ fetch cmsis-dsp https://github.com/ARM-software/CMSIS-DSP 4b6f26593e9d3b24a9bc93
 fetch cmsis-core https://github.com/ARM-software/CMSIS_6 af1b110e46a1720349f6f125e386e126767699bd
 # kissfft 131.2.0.
 fetch kissfft https://github.com/mborgerding/kissfft 7bce4153c6bc8aba2db0e889e576f9d00505cbe1
+
+# newlib 4.3.0.20230120, the version of the libtock-c newlib, as source: common/newlib.mk
+# builds its math functions, memcpy and memset with the flags of this app. The SHA-256 pins
+# the tarball. The version file is written last, so a failed download runs again next time.
+NEWLIB_VERSION=4.3.0.20230120
+NEWLIB_SHA256=83a62a99af59e38eb9b0c58ed092ee24d700fff43a22c03e433955113ef35150
+if [ "$(cat third-party/newlib/version 2> /dev/null || true)" != "$NEWLIB_VERSION" ]; then
+    rm -rf third-party/newlib
+    mkdir -p third-party/newlib
+    curl -fsSL --retry 3 -o third-party/newlib.tar.gz \
+        "https://sourceware.org/pub/newlib/newlib-$NEWLIB_VERSION.tar.gz"
+    if command -v sha256sum > /dev/null; then
+        echo "$NEWLIB_SHA256  third-party/newlib.tar.gz" | sha256sum -c -
+    else
+        echo "$NEWLIB_SHA256  third-party/newlib.tar.gz" | shasum -a 256 -c -
+    fi
+    tar -xzf third-party/newlib.tar.gz -C third-party/newlib --strip-components=1 \
+        "newlib-$NEWLIB_VERSION/newlib/libm" "newlib-$NEWLIB_VERSION/newlib/libc"
+    rm third-party/newlib.tar.gz
+    echo "$NEWLIB_VERSION" > third-party/newlib/version
+fi

@@ -26,5 +26,9 @@ with these changes:
    ```
 
 3. The shared accuracy code: `override CPPFLAGS += -I../../common` in `Makefile`.
-4. `inputs.h`, which [`generator/`](../../generator) writes.
-5. The checks in `main.cc`.
+4. Faster builds: the newlib block at the end of `fetch-dependencies.sh`, and in `Makefile`
+   `include ../../common/newlib.mk` (newlib's math functions, `memcpy` and `memset` built from
+   source with this app's flags, in place of the `-Os` build of libtock-c),
+   `-fno-trapping-math`, and `-DARM_MATH_LOOPUNROLL` for CMSIS-DSP.
+5. `inputs.h`, which [`generator/`](../../generator) writes.
+6. The checks in `main.cc`.
