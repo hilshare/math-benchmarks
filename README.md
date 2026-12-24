@@ -8,6 +8,9 @@ How fast, and how accurate, are the math libraries people actually use on microc
 Pico 2, a XIAO ESP32-C3, an nRF52840-DK and a Nucleo-H753ZI. That's Arm Cortex-M4, Cortex-M33 and
 Cortex-M7, plus the RISC-V core of the XIAO, which has no FPU at all.
 
+The same figures are on [the results page](https://hilshare.github.io/math-benchmarks/) too, as
+bar charts you can flip board by board.
+
 | Category | What it times | Rust | C and C++ |
 |---|---|---|---|
 | Scalar | sqrt, sin, cos, atan2, exp, ln | [`libm`](rust/scalar), [`micromath`](rust/scalar) | [newlib](cpp/scalar), [CMSIS-DSP](cpp/scalar) |

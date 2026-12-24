@@ -8,8 +8,8 @@ name: Board
 on:
   push:
     branches: [main]
-    # A push that changes only docs runs no board.
-    paths-ignore: ['**/*.md', 'LICENSE']
+    # A push that changes only docs or the results page runs no board.
+    paths-ignore: ['**/*.md', 'LICENSE', 'docs/**']
   pull_request:
   merge_group:
   workflow_dispatch:
