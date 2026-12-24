@@ -13,7 +13,7 @@ mod inputs;
 
 use core::fmt::Write;
 
-use accuracy::{Floats, Layout, Metric, Task, EMPTY_LOOP_GUARD_ULPS, GEOMETRY_GUARD_EPSILONS};
+use accuracy::{Floats, Layout, Metric, Task, GEOMETRY_GUARD_EPSILONS};
 use glam::{Mat3, Quat, Vec3};
 use hilshare_run::Run;
 use libtock::console::Console;
@@ -197,20 +197,6 @@ fn main() {
     let Some(mut run) = hilshare_run::start!(Console::writer()) else {
         return;
     };
-    let empty_loop = Task {
-        expected: &inputs::EMPTY_LOOP_EXPECTED,
-        scales: &[],
-        values_per_call: 1,
-        metric: Metric::Ulp,
-        guard: EMPTY_LOOP_GUARD_ULPS,
-    };
-    unary_check(
-        &mut run,
-        "empty_loop",
-        empty_loop,
-        &inputs::EMPTY_LOOP_INPUTS,
-        |value: [f32; 1]| value,
-    );
 
     let cross = geometry_task(
         &inputs::CROSS_EXPECTED,

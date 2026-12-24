@@ -4,20 +4,6 @@
 
 pub const CALL_COUNT: usize = 8;
 
-pub static EMPTY_LOOP_INPUTS: [f32; 32] = [
-    f32::from_bits(0x3F7971F6), f32::from_bits(0x3E47A1B0), f32::from_bits(0x3F355ED6), f32::from_bits(0x3F19E6B6), f32::from_bits(0xBEA79944), f32::from_bits(0xBF44A5AC), f32::from_bits(0x3E9B5F94), f32::from_bits(0xBF5004D6),
-    f32::from_bits(0xBF614E82), f32::from_bits(0xBF629360), f32::from_bits(0xBEBFB054), f32::from_bits(0x3CCD62C0), f32::from_bits(0xBD49D860), f32::from_bits(0x3E6EE2E0), f32::from_bits(0x3F3F3082), f32::from_bits(0xBF3B2934),
-    f32::from_bits(0x3E4E7CD0), f32::from_bits(0xBF0DFDD6), f32::from_bits(0xBE093BC0), f32::from_bits(0x3D4BCFE0), f32::from_bits(0xBCC08AC0), f32::from_bits(0xBF65B596), f32::from_bits(0x3F31950C), f32::from_bits(0x3D894CC0),
-    f32::from_bits(0xBF1B7B4A), f32::from_bits(0xBE8FBB08), f32::from_bits(0xBF7B6F7C), f32::from_bits(0xBEDD7A94), f32::from_bits(0xBF4A1EC4), f32::from_bits(0xBF259010), f32::from_bits(0x3E203CA0), f32::from_bits(0x3ED959B8),
-];
-
-pub static EMPTY_LOOP_EXPECTED: [f64; 32] = [
-    f64::from_bits(0x3FEF2E3EC0000000), f64::from_bits(0x3FC8F43600000000), f64::from_bits(0x3FE6ABDAC0000000), f64::from_bits(0x3FE33CD6C0000000), f64::from_bits(0xBFD4F32880000000), f64::from_bits(0xBFE894B580000000), f64::from_bits(0x3FD36BF280000000), f64::from_bits(0xBFEA009AC0000000),
-    f64::from_bits(0xBFEC29D040000000), f64::from_bits(0xBFEC526C00000000), f64::from_bits(0xBFD7F60A80000000), f64::from_bits(0x3F99AC5800000000), f64::from_bits(0xBFA93B0C00000000), f64::from_bits(0x3FCDDC5C00000000), f64::from_bits(0x3FE7E61040000000), f64::from_bits(0xBFE7652680000000),
-    f64::from_bits(0x3FC9CF9A00000000), f64::from_bits(0xBFE1BFBAC0000000), f64::from_bits(0xBFC1277800000000), f64::from_bits(0x3FA979FC00000000), f64::from_bits(0xBF98115800000000), f64::from_bits(0xBFECB6B2C0000000), f64::from_bits(0x3FE632A180000000), f64::from_bits(0x3FB1299800000000),
-    f64::from_bits(0xBFE36F6940000000), f64::from_bits(0xBFD1F76100000000), f64::from_bits(0xBFEF6DEF80000000), f64::from_bits(0xBFDBAF5280000000), f64::from_bits(0xBFE943D880000000), f64::from_bits(0xBFE4B20200000000), f64::from_bits(0x3FC4079400000000), f64::from_bits(0x3FDB2B3700000000),
-];
-
 pub static PRODUCT_9X9_LEFT: [f32; 648] = [
     f32::from_bits(0xBF246492), f32::from_bits(0x3F7DDA96), f32::from_bits(0x3E9041A0), f32::from_bits(0x3D91F7C0), f32::from_bits(0x3ED9D9FC), f32::from_bits(0xBED0C588), f32::from_bits(0x3E4348F8), f32::from_bits(0x3F131944),
     f32::from_bits(0x3F4DBB4A), f32::from_bits(0xBF4735B4), f32::from_bits(0x3EB70078), f32::from_bits(0xBE1B9020), f32::from_bits(0x3ECC2BA0), f32::from_bits(0xBF20368C), f32::from_bits(0x3EB07434), f32::from_bits(0x3EEBDC5C),

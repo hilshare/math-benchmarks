@@ -13,9 +13,7 @@ mod inputs;
 
 use core::fmt::Write;
 
-use accuracy::{
-    Floats, Integers, Layout, Metric, Task, EMPTY_LOOP_GUARD_ULPS, FIXED_POINT_GUARD_LSB,
-};
+use accuracy::{Floats, Integers, Layout, Metric, Task, FIXED_POINT_GUARD_LSB};
 use fixed::types::I16F16;
 use hilshare_run::Run;
 use libtock::console::Console;
@@ -112,25 +110,6 @@ fn main() {
     let Some(mut run) = hilshare_run::start!(Console::writer()) else {
         return;
     };
-    let empty_loop = Task {
-        expected: &inputs::EMPTY_LOOP_EXPECTED,
-        scales: &[],
-        values_per_call: 1,
-        metric: Metric::Ulp,
-        guard: EMPTY_LOOP_GUARD_ULPS,
-    };
-    run.check("empty_loop")
-        .setup(|| {
-            // SAFETY: the setup and the task use WORK_FLOATS one at a time.
-            let work = unsafe { WORK_FLOATS.get() };
-            work[..inputs::CALL_COUNT].copy_from_slice(&inputs::EMPTY_LOOP_INPUTS);
-        })
-        .expect(empty_loop.guard_answer(), |_: &mut ()| {
-            // SAFETY: the setup and the task use WORK_FLOATS and OUTPUT_FLOATS one at a time.
-            let (work, output) = unsafe { (WORK_FLOATS.get(), OUTPUT_FLOATS.get()) };
-            output.copy_from_slice(&work[..inputs::CALL_COUNT]);
-            empty_loop.floats(OUTPUT_FLOATS.pointer(), Layout::Same)
-        });
 
     let multiply = lsb_task(&inputs::MULTIPLY_EXPECTED);
     let (left, right) = (&inputs::MULTIPLY_LEFT, &inputs::MULTIPLY_RIGHT);

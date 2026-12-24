@@ -11,7 +11,7 @@ mod allocator;
 #[rustfmt::skip]
 mod inputs;
 
-use accuracy::{Floats, Layout, Metric, Task, EMPTY_LOOP_GUARD_ULPS, FFT_GUARD_EPSILONS};
+use accuracy::{Floats, Layout, Metric, Task, FFT_GUARD_EPSILONS};
 use libtock::console::Console;
 use libtock::runtime::set_main;
 use microfft::Complex32;
@@ -22,9 +22,7 @@ hilshare_run::stack_size! {0x4000}
 
 const POINTS: usize = 256;
 const WORK_LENGTH: usize = 2048;
-const OUTPUT_LENGTH: usize = 2048;
 static WORK: Floats<WORK_LENGTH> = Floats::new();
-static OUTPUT: Floats<OUTPUT_LENGTH> = Floats::new();
 
 /// Copies `inputs` to the start of `WORK`, off the clock.
 fn load(inputs: &[f32]) {
@@ -47,23 +45,6 @@ fn main() {
     let Some(mut run) = hilshare_run::start!(Console::writer()) else {
         return;
     };
-
-    let empty_loop = Task {
-        expected: &inputs::EMPTY_LOOP_EXPECTED,
-        scales: &[],
-        values_per_call: 1,
-        metric: Metric::Ulp,
-        guard: EMPTY_LOOP_GUARD_ULPS,
-    };
-    run.check("empty_loop")
-        .setup(|| load(&inputs::EMPTY_LOOP_INPUTS))
-        .expect(empty_loop.guard_answer(), |_: &mut ()| {
-            // SAFETY: the setup and the task use WORK and OUTPUT one at a time.
-            let (work, output) = unsafe { (WORK.get(), OUTPUT.get()) };
-            let count = inputs::EMPTY_LOOP_INPUTS.len();
-            output[..count].copy_from_slice(&work[..count]);
-            empty_loop.floats(OUTPUT.pointer(), Layout::Same)
-        });
 
     // In place: bin 0 comes back as (DC, Nyquist), then (re, im) of bins 1 to 127.
     let real_fft = fft_task(&inputs::REAL_FFT_256_EXPECTED, &inputs::REAL_FFT_256_SCALES);

@@ -102,18 +102,6 @@ int main() {
   if (!start_run(run)) {
     return 0;
   }
-  Task empty_loop_task{.expected = empty_loop_expected, .value_count = 32, .values_per_call = 1,
-                       .metric = Metric::ulp, .guard = empty_loop_guard_ulps};
-  check_with_setup(
-      run, "empty_loop", guard_answer(empty_loop_task),
-      [] {
-        for (uint32_t index = 0; index < 32; index++) float_work[index] = empty_loop_inputs[index];
-        return NoInput{};
-      },
-      [=](NoInput&) {
-        for (uint32_t index = 0; index < 32; index++) float_output[index] = float_work[index];
-        return float_answer(empty_loop_task, float_output, Layout::same);
-      });
 
   Task multiply_task = lsb_task(multiply_expected);
   integer_check(run, "multiply_libfixmath", multiply_left, multiply_right, call_count, multiply_task,

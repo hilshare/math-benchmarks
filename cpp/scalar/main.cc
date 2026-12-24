@@ -100,8 +100,6 @@ int main() {
   if (!start_run(run)) {
     return 0;
   }
-  unary_check(run, "empty_loop", empty_loop_inputs, 32, ulp_task(empty_loop_expected, 32, empty_loop_guard_ulps),
-              [](float x) { return x; });
 
   Task sqrt_task = ulp_task(sqrt_expected, call_count, scalar_guard_ulps);
   unary_check(run, "sqrt_newlib", sqrt_inputs, call_count, sqrt_task, [](float x) { return sqrtf(x); });

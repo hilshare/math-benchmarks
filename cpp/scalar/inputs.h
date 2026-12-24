@@ -10,20 +10,6 @@ namespace {
 
 constexpr uint32_t call_count = 32;
 
-constexpr float empty_loop_inputs[32] = {
-    std::bit_cast<float>(0x3F7971F6u), std::bit_cast<float>(0x3E47A1B0u), std::bit_cast<float>(0x3F355ED6u), std::bit_cast<float>(0x3F19E6B6u), std::bit_cast<float>(0xBEA79944u), std::bit_cast<float>(0xBF44A5ACu), std::bit_cast<float>(0x3E9B5F94u), std::bit_cast<float>(0xBF5004D6u),
-    std::bit_cast<float>(0xBF614E82u), std::bit_cast<float>(0xBF629360u), std::bit_cast<float>(0xBEBFB054u), std::bit_cast<float>(0x3CCD62C0u), std::bit_cast<float>(0xBD49D860u), std::bit_cast<float>(0x3E6EE2E0u), std::bit_cast<float>(0x3F3F3082u), std::bit_cast<float>(0xBF3B2934u),
-    std::bit_cast<float>(0x3E4E7CD0u), std::bit_cast<float>(0xBF0DFDD6u), std::bit_cast<float>(0xBE093BC0u), std::bit_cast<float>(0x3D4BCFE0u), std::bit_cast<float>(0xBCC08AC0u), std::bit_cast<float>(0xBF65B596u), std::bit_cast<float>(0x3F31950Cu), std::bit_cast<float>(0x3D894CC0u),
-    std::bit_cast<float>(0xBF1B7B4Au), std::bit_cast<float>(0xBE8FBB08u), std::bit_cast<float>(0xBF7B6F7Cu), std::bit_cast<float>(0xBEDD7A94u), std::bit_cast<float>(0xBF4A1EC4u), std::bit_cast<float>(0xBF259010u), std::bit_cast<float>(0x3E203CA0u), std::bit_cast<float>(0x3ED959B8u),
-};
-
-constexpr double empty_loop_expected[32] = {
-    std::bit_cast<double>(0x3FEF2E3EC0000000ull), std::bit_cast<double>(0x3FC8F43600000000ull), std::bit_cast<double>(0x3FE6ABDAC0000000ull), std::bit_cast<double>(0x3FE33CD6C0000000ull), std::bit_cast<double>(0xBFD4F32880000000ull), std::bit_cast<double>(0xBFE894B580000000ull), std::bit_cast<double>(0x3FD36BF280000000ull), std::bit_cast<double>(0xBFEA009AC0000000ull),
-    std::bit_cast<double>(0xBFEC29D040000000ull), std::bit_cast<double>(0xBFEC526C00000000ull), std::bit_cast<double>(0xBFD7F60A80000000ull), std::bit_cast<double>(0x3F99AC5800000000ull), std::bit_cast<double>(0xBFA93B0C00000000ull), std::bit_cast<double>(0x3FCDDC5C00000000ull), std::bit_cast<double>(0x3FE7E61040000000ull), std::bit_cast<double>(0xBFE7652680000000ull),
-    std::bit_cast<double>(0x3FC9CF9A00000000ull), std::bit_cast<double>(0xBFE1BFBAC0000000ull), std::bit_cast<double>(0xBFC1277800000000ull), std::bit_cast<double>(0x3FA979FC00000000ull), std::bit_cast<double>(0xBF98115800000000ull), std::bit_cast<double>(0xBFECB6B2C0000000ull), std::bit_cast<double>(0x3FE632A180000000ull), std::bit_cast<double>(0x3FB1299800000000ull),
-    std::bit_cast<double>(0xBFE36F6940000000ull), std::bit_cast<double>(0xBFD1F76100000000ull), std::bit_cast<double>(0xBFEF6DEF80000000ull), std::bit_cast<double>(0xBFDBAF5280000000ull), std::bit_cast<double>(0xBFE943D880000000ull), std::bit_cast<double>(0xBFE4B20200000000ull), std::bit_cast<double>(0x3FC4079400000000ull), std::bit_cast<double>(0x3FDB2B3700000000ull),
-};
-
 constexpr float sqrt_inputs[32] = {
     std::bit_cast<float>(0x460DD912u), std::bit_cast<float>(0x4552D9A2u), std::bit_cast<float>(0x45F9C827u), std::bit_cast<float>(0x45A977FBu), std::bit_cast<float>(0x4615EC68u), std::bit_cast<float>(0x460520A0u), std::bit_cast<float>(0x460B98C2u), std::bit_cast<float>(0x4619601Eu),
     std::bit_cast<float>(0x45ACEB19u), std::bit_cast<float>(0x45C949D7u), std::bit_cast<float>(0x456C741Du), std::bit_cast<float>(0x45B920EDu), std::bit_cast<float>(0x453E1356u), std::bit_cast<float>(0x46045C1Fu), std::bit_cast<float>(0x4540B37Cu), std::bit_cast<float>(0x4609F50Fu),

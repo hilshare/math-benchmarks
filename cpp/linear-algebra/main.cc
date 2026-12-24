@@ -150,18 +150,6 @@ int main() {
   if (!start_run(run)) {
     return 0;
   }
-  Task empty_loop_task{.expected = empty_loop_expected, .value_count = 32, .values_per_call = 1,
-                       .metric = Metric::ulp, .guard = empty_loop_guard_ulps};
-  check_with_setup(
-      run, "empty_loop", guard_answer(empty_loop_task),
-      [] {
-        load(empty_loop_inputs, 32, nullptr, 0);
-        return NoInput{};
-      },
-      [=](NoInput&) {
-        for (uint32_t index = 0; index < 32; index++) output[index] = work[index];
-        return float_answer(empty_loop_task, output, Layout::same);
-      });
 
   Task product_task = normwise_task(product_9x9_expected, product_9x9_scales, matrix_values);
   Task inverse_task = normwise_task(inverse_9x9_expected, inverse_9x9_scales, matrix_values);

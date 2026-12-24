@@ -52,8 +52,6 @@ void check_on_inputs(Run& run, const char* name, const Task& task, const float* 
       [=](NoInput&) { return function(); });
 }
 
-constexpr Task empty_loop_task{.expected = empty_loop_expected, .value_count = 32, .values_per_call = 1,
-                               .metric = Metric::ulp, .guard = empty_loop_guard_ulps};
 // 129 bins of (re, im) for each call.
 constexpr Task real_fft_task{.expected = real_fft_256_expected, .scales = real_fft_256_scales,
                              .value_count = call_count * (fft_length + 2), .values_per_call = fft_length + 2,
@@ -84,10 +82,6 @@ int main() {
   if (!start_run(run)) {
     return 0;
   }
-  check_on_inputs(run, "empty_loop", empty_loop_task, empty_loop_inputs, 32, [] {
-    for (uint32_t index = 0; index < 32; index++) output[index] = work[index];
-    return float_answer(empty_loop_task, output, Layout::same);
-  });
 
   // kiss_fftr writes 129 kiss_fft_cpx (re, im) for each call.
   check_on_inputs(run, "real_fft_256_kissfft", real_fft_task, real_fft_256_inputs, call_count * fft_length, [] {

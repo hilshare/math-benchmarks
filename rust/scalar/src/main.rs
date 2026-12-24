@@ -12,7 +12,7 @@ mod inputs;
 
 use core::fmt::Write;
 
-use accuracy::{Floats, Layout, Metric, Task, EMPTY_LOOP_GUARD_ULPS, SCALAR_GUARD_ULPS};
+use accuracy::{Floats, Layout, Metric, Task, SCALAR_GUARD_ULPS};
 use hilshare_run::Run;
 use libtock::console::Console;
 use libtock::runtime::set_main;
@@ -90,14 +90,6 @@ fn main() {
     let Some(mut run) = hilshare_run::start!(Console::writer()) else {
         return;
     };
-    let empty_loop = ulp_task(&inputs::EMPTY_LOOP_EXPECTED, EMPTY_LOOP_GUARD_ULPS);
-    unary_check(
-        &mut run,
-        "empty_loop",
-        &inputs::EMPTY_LOOP_INPUTS,
-        empty_loop,
-        |x| x,
-    );
 
     let sqrt = ulp_task(&inputs::SQRT_EXPECTED, SCALAR_GUARD_ULPS);
     unary_check(

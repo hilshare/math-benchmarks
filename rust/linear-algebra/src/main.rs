@@ -17,9 +17,7 @@ use core::fmt::Write;
 #[cfg(not(target_arch = "riscv32"))]
 use core::mem::MaybeUninit;
 
-use accuracy::{
-    Floats, Layout, Metric, Task, EMPTY_LOOP_GUARD_ULPS, LINEAR_ALGEBRA_GUARD_EPSILONS,
-};
+use accuracy::{Floats, Layout, Metric, Task, LINEAR_ALGEBRA_GUARD_EPSILONS};
 #[cfg(not(target_arch = "riscv32"))]
 use dyn_stack::{MemStack, StackReq};
 #[cfg(not(target_arch = "riscv32"))]
@@ -191,23 +189,6 @@ fn main() {
     let Some(mut run) = hilshare_run::start!(Console::writer()) else {
         return;
     };
-
-    let empty_loop = Task {
-        expected: &inputs::EMPTY_LOOP_EXPECTED,
-        scales: &[],
-        values_per_call: 1,
-        metric: Metric::Ulp,
-        guard: EMPTY_LOOP_GUARD_ULPS,
-    };
-    run.check("empty_loop")
-        .setup(|| load(&inputs::EMPTY_LOOP_INPUTS, &[]))
-        .expect(empty_loop.guard_answer(), |_: &mut ()| {
-            // SAFETY: the setup and the task use WORK and OUTPUT one at a time.
-            let (work, output) = unsafe { (WORK.get(), OUTPUT.get()) };
-            let count = inputs::EMPTY_LOOP_INPUTS.len();
-            output[..count].copy_from_slice(&work[..count]);
-            empty_loop.floats(OUTPUT.pointer(), Layout::Same)
-        });
 
     call_check(
         &mut run,

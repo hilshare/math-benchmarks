@@ -31,8 +31,6 @@ impl Category {
     }
 }
 
-/// The calls of `empty_loop`, the same in every app.
-const EMPTY_LOOP_CALL_COUNT: usize = 32;
 /// A drawn input whose expected output is nearer zero than this is drawn again, so a ULP error
 /// stays a fair figure: 2⁻⁴.
 const NEAR_ZERO: f64 = 0.0625;
@@ -100,22 +98,10 @@ fn uniform_values(random: &mut Random, count: usize, low: f64, high: f64) -> Vec
 
 impl Category {
     fn new(name: &'static str, call_count: usize) -> Category {
-        let mut random = Random::for_task("empty_loop");
-        let inputs = uniform_values(&mut random, EMPTY_LOOP_CALL_COUNT, -1.0, 1.0);
-        let arrays = vec![
-            Array {
-                name: "empty_loop_inputs".into(),
-                values: singles(&inputs),
-            },
-            Array {
-                name: "empty_loop_expected".into(),
-                values: Values::Double(inputs),
-            },
-        ];
         Category {
             name,
             call_count,
-            arrays,
+            arrays: Vec::new(),
         }
     }
 

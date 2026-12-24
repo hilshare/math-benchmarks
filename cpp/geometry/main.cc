@@ -72,8 +72,6 @@ constexpr Task geometry_task(const double* expected, const double* scales, uint3
               .guard = geometry_guard_epsilons};
 }
 
-constexpr Task empty_loop_task{.expected = empty_loop_expected, .value_count = 32, .values_per_call = 1,
-                               .metric = Metric::ulp, .guard = empty_loop_guard_ulps};
 constexpr Task cross_task = geometry_task(cross_expected, cross_scales, 3);
 constexpr Task normalize_task = geometry_task(normalize_expected, normalize_scales, 3);
 // q and −q are one rotation, so the error takes the better sign.
@@ -181,8 +179,6 @@ int main() {
   if (!start_run(run)) {
     return 0;
   }
-  geometry_check(run, "empty_loop", Inputs{empty_loop_inputs, 32}, empty_loop_task,
-                 [](uint32_t index) { output[index] = work[index]; });
 
   geometry_check(run, "cross_glm", cross_arrays, cross_task, [](uint32_t index) {
     glm::vec3 right = glm_vector(work + vectors_length + 3 * index);

@@ -11,7 +11,6 @@ pub const EPSILON: f64 = 1.0 / 8_388_608.0;
 /// One Q16.16 LSB is 1 / 65536.
 pub const Q16_ONE: f64 = 65_536.0;
 
-pub const EMPTY_LOOP_GUARD_ULPS: f64 = 0.0;
 pub const SCALAR_GUARD_ULPS: f64 = 2_097_152.0; // 2²¹
 pub const GEOMETRY_GUARD_EPSILONS: f64 = 2_097_152.0; // 2²¹
 pub const LINEAR_ALGEBRA_GUARD_EPSILONS: f64 = 65_536.0; // 2¹⁶

@@ -17,7 +17,6 @@ namespace {
 constexpr double epsilon = 1.0 / 8388608.0;
 // One Q16.16 LSB is 1 / 65536.
 constexpr double q16_one = 65536.0;
-constexpr double empty_loop_guard_ulps = 0.0;
 constexpr double scalar_guard_ulps = 2097152.0;              // 2²¹
 constexpr double geometry_guard_epsilons = 2097152.0;        // 2²¹
 constexpr double linear_algebra_guard_epsilons = 65536.0;    // 2¹⁶
