@@ -92,9 +92,6 @@ override CPPFLAGS += -U_FORTIFY_SOURCE
 # result.
 override CPPFLAGS += -fno-trapping-math
 
-# Unroll loops, and start each loop on a 16-byte boundary.
-override CPPFLAGS += -funroll-loops -falign-loops=16
-
 # Link-time optimization, so the C libraries inline into the checks as Rust's do with fat LTO.
 # Only the objects of this app get it: LTO of the libtock-c crt0 drops _c_start_pic, which only
 # its inline assembly calls.
